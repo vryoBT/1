@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Gitar Ritim Oyunu</title>
+<style>
+body{
+background:#111;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+#game{
+position:relative;
+width:400px;
+height:500px;
+margin:auto;
+border:3px solid white;
+overflow:hidden;
+background:black;
+}
+
+.line{
+position:absolute;
+width:25%;
+height:100%;
+border-left:1px solid #333;
+}
+
+.line:nth-child(1){left:0}
+.line:nth-child(2){left:25%}
+.line:nth-child(3){left:50%}
+.line:nth-child(4){left:75%}
+
+.note{
+position:absolute;
+width:25%;
+height:20px;
+background:lime;
+top:0;
+}
+
+.hit{
+position:absolute;
+bottom:0;
+width:100%;
+height:60px;
+border-top:3px solid red;
+}
+
+#score{
+font-size:24px;
+margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎸 Gitar Ritim Oyunu</h1>
+<p>A S D F tuşlarına bas</p>
+
+<div id="score">Puan: 0</div>
+
+<div id="game">
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+<div class="hit"></div>
+</div>
+
+<script>
+
+let game=document.getElementById("game")
+let score=0
+let notes=[]
+
+function createNote(){
+
+let lane=Math.floor(Math.random()*4)
+
+let note=document.createElement("div")
+note.classList.add("note")
+
+note.style.left=(lane*25)+"%"
+note.dataset.lane=lane
+
+game.appendChild(note)
+
+notes.push(note)
+
+}
+
+setInterval(createNote,1000)
+
+function moveNotes(){
+
+notes.forEach((note,i)=>{
+
+let top=note.offsetTop+4
+note.style.top=top+"px"
+
+if(top>500){
+note.remove()
+notes.splice(i,1)
+}
+
+})
+
+}
+
+setInterval(moveNotes,20)
+
+document.addEventListener("keydown",(e)=>{
+
+let keyMap={
+"a":0,
+"s":1,
+"d":2,
+"f":3
+}
+
+let lane=keyMap[e.key]
+
+notes.forEach((note,i)=>{
+
+let noteLane=parseInt(note.dataset.lane)
+
+if(noteLane===lane && note.offsetTop>420 && note.offsetTop<480){
+
+score++
+document.getElementById("score").innerText="Puan: "+score
+
+note.remove()
+notes.splice(i,1)
+
+}
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
